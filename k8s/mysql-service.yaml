@@ -6,7 +6,7 @@ spec:
   type: ClusterIP
   ports:
   - name: mysql
-    port: 3306        # Combined into one item and changed to standard MySQL port
-    targetPort: 3306 # The port your MySQL container is actually listening on
+    port: 3307        # Service port (accessible within Minikube cluster)
+    targetPort: 3306 # The containerPort of MySQL container (keeps targetPort 3306)
   selector:
     app: mysql

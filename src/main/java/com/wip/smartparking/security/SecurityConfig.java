@@ -54,7 +54,9 @@ public class SecurityConfig {
                     "/billing/**",
                     "/api/auth/**",
                     "/swagger-ui/**",
-                    "/v3/api-docs/**"
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**",
+                    "/v3/api-docs"
             )
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -71,7 +73,7 @@ public class SecurityConfig {
                     })
             )
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                    .requestMatchers("/api/auth/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/v3/api-docs").permitAll()
                     .requestMatchers("/users/**", "/parking-records/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
             )
@@ -87,6 +89,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/login", "/ui/register", "/register", "/css/**", "/js/**", "/api/payment/**").permitAll()
+                    .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/v3/api-docs").permitAll()
                     .requestMatchers("/ui/users/**", "/ui/records/**", "/ui/slots/new", "/ui/slots/save", "/ui/slots/delete/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
             )
